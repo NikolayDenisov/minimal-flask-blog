@@ -1,11 +1,3 @@
-#!/usr/bin/python3
-
-from datetime import datetime
-
-from flask_login import UserMixin
-from werkzeug.security import generate_password_hash, check_password_hash
-
-from app import db
 
 
 class Users(UserMixin, db.Model):
@@ -17,14 +9,13 @@ class Users(UserMixin, db.Model):
     posts = db.relationship('Posts', backref='author', lazy='dynamic')
 
     def __repr__(self):
-        return '<User {}>'.format(self.username)
+        return f'<User {self.username}>'
 
     def set_password(self, password):
         self.password_hash = generate_password_hash(password)
 
     def check_password(self, password):
         return check_password_hash(self.password_hash, password)
-
 
 class Posts(db.Model):
     __tablename__ = 'posts'
@@ -37,4 +28,22 @@ class Posts(db.Model):
     tags = db.Column(db.String, nullable=True)
 
     def __repr__(self):
-        return '<Post {}>'.format(self.body)
+        return f'<Post {self.body}>'
+
+
+# User model
+class User(BaseModel):
+    username: str
+    email: str
+    full_name: str
+    disabled: bool = False
+
+# Token model
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+# Login form model
+class Login(BaseModel):
+    username: str
+    password: str
